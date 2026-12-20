@@ -670,3 +670,5 @@ body.search-open{overflow:hidden}
 @keyframes srFlash{0%,40%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
 @media (max-width:600px){.search-panel{margin-top:0;max-height:calc(100dvh - 24px)}.search-bar .close-detail span{display:none}.sr-s{white-space:normal}}
 @media (prefers-reduced-motion:reduce){.sr-flash{animation:none;outline:3px solid var(--accent)}}
+.iso-names{margin:8px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}.iso-names b{color:var(--ink)}.iso-names sup{font-size:.7em}
+.iso-facts li.iso-name-row{background:color-mix(in srgb,var(--accent,#e8743b) 10%,transparent)}

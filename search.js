@@ -51,6 +51,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* Un isotope tapé directement : U-235, 235U, uranium 235, Co 60, C14 */
  function isotopeHit(q){
   const t=clean(q).replace(/[-_]/g,' ').replace(/\s+/g,' ').trim();
+  const named={protium:1,deuterium:2,tritium:3,'hydrogene lourd':2}[t]||0;
+  if(named){const list=(typeof isotopes!=='undefined'&&isotopes[1])||[];const v=list.find(x=>!x.label&&x.a===named);const nm=['','protium','deutérium','tritium'][named];
+   if(v)return {g:'is',t:`${String(named).replace(/\d/g,d=>SUP[d])}H — ${nm}${named>1?` (${named===2?'D':'T'})`:''}`,s:`Isotope de l’hydrogène · Z = 1, N = ${named-1} · ${v.stable?'stable':'radioactif'}`,go:()=>openElement(1,named)}}
   const m=t.match(/^(\d{1,3})\s*([a-z]+)$/)||t.match(/^([a-z]+)\s*(\d{1,3})m?$/);if(!m)return null;
   const [a,w]=/^\d/.test(m[1])?[+m[1],m[2]]:[+m[2],m[1]];
   const els=(typeof elements!=='undefined')?elements:[];
@@ -58,7 +61,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const list=(typeof isotopes!=='undefined'&&isotopes[e.z])||[];const v=list.find(x=>!x.label&&x.a===a);
   if(!v)return {g:'is',t:`${e.s}-${a}`,s:`${e.name} ${a} ne figure pas dans les données AIEA embarquées`,go:()=>openElement(e.z),missing:true};
   const sup=String(a).replace(/\d/g,d=>SUP[d]);
-  return {g:'is',t:`${sup}${e.s} — ${e.name} ${a}`,s:`Isotope · Z = ${e.z}, N = ${a-e.z} · ${v.stable?'stable':'radioactif'}`,go:()=>openElement(e.z,a)};
+  const nick=e.z===1?['','protium','deutérium (D)','tritium (T)'][a]:'';
+  return {g:'is',t:`${sup}${e.s} — ${e.name} ${a}${nick?` · ${nick}`:''}`,s:`Isotope · Z = ${e.z}, N = ${a-e.z} · ${v.stable?'stable':'radioactif'}`,go:()=>openElement(e.z,a)};
  }
  function search(q){
   const toks=clean(q).split(/\s+/).filter(Boolean);if(!toks.length)return [];
